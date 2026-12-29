@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Estante de Leitura</title>
+  <title>Estante de Leitura — Catálogo Pessoal</title>
   <link rel="stylesheet" href="css/estante.css">
 </head>
 <body>
   <header class="topbar">
-    <div>
+    <div class="masthead">
+      <span class="ex-libris-mark">Ex-Libris</span>
       <h1>Estante de Leitura</h1>
-      <p class="subtitle">Acompanhe livros, ritmo de leitura, mapa anual e notas</p>
+      <p class="subtitle">Catálogo pessoal de obras, ritmo anual de leitura, citações e notas</p>
     </div>
     <div class="topbar-actions">
       <button type="button" id="btn-export-md" class="btn btn-secondary">Exportar Notas (.md)</button>
@@ -21,14 +22,14 @@
   </header>
 
   <main class="container">
-    <section class="card goal-card">
+    <section class="goal-strip" aria-label="Meta anual de leitura">
       <div class="goal-info">
-        <h2>Meta anual</h2>
-        <p id="goal-summary" class="muted"></p>
+        <span class="eyebrow">Meta Anual</span>
+        <p id="goal-summary" class="goal-summary"></p>
       </div>
       <div class="goal-controls">
-        <label class="inline-label">
-          Livros no ano
+        <label class="inline-label" for="annual-goal-input">
+          Obras no ano
           <input type="number" id="annual-goal-input" min="1" max="365" value="12">
         </label>
       </div>
@@ -37,30 +38,51 @@
       </div>
     </section>
 
-    <section class="card">
+    <section class="plate">
       <div class="section-head">
-        <h2>Estante visual</h2>
-        <span id="shelf-count" class="muted"></span>
+        <h2>Estante do Catálogo</h2>
+        <span id="shelf-count" class="meta-caption"></span>
       </div>
-      <div id="shelf-svg-wrap" class="svg-wrap"></div>
+      <div id="shelf-svg-wrap" class="svg-wrap shelf-frame"></div>
     </section>
 
-    <section class="card">
+    <section class="plate">
       <div class="section-head">
-        <h2>Mapa de calor anual</h2>
-        <span class="muted">Dias com registro de leitura nos ultimos 12 meses</span>
+        <div>
+          <h2>Mapa de calor anual</h2>
+          <p class="muted">Registros diários de leitura nas últimas 52 semanas</p>
+        </div>
+        <span id="heatmap-summary" class="meta-caption"></span>
       </div>
-      <div id="heatmap-wrap" class="svg-wrap"></div>
+      <div id="heatmap-wrap" class="svg-wrap heatmap-frame"></div>
+      <div class="heatmap-legend" aria-hidden="true">
+        <span>Menos</span>
+        <span class="swatch sw-0"></span>
+        <span class="swatch sw-1"></span>
+        <span class="swatch sw-2"></span>
+        <span class="swatch sw-3"></span>
+        <span class="swatch sw-4"></span>
+        <span>Mais</span>
+      </div>
     </section>
 
-    <section class="grid-2">
-      <div class="card">
+    <section class="plate">
+      <div class="tabs" role="tablist" aria-label="Situação da leitura">
+        <button type="button" class="tab active" data-tab="lendo" role="tab" aria-selected="true">Lendo</button>
+        <button type="button" class="tab" data-tab="quero" role="tab" aria-selected="false">Quero Ler</button>
+        <button type="button" class="tab" data-tab="lido" role="tab" aria-selected="false">Lidos</button>
+      </div>
+      <div id="books-list" class="books-grid"></div>
+    </section>
+
+    <section class="editorial-split">
+      <div class="plate">
         <div class="section-head">
           <h2>Adicionar livro</h2>
         </div>
         <form id="form-book" class="stack-form">
           <label>
-            Titulo
+            Título
             <input type="text" id="book-title" required maxlength="100" placeholder="Ex.: Dom Casmurro">
           </label>
           <label>
@@ -69,7 +91,7 @@
           </label>
           <div class="row-2">
             <label>
-              Total de paginas
+              Total de páginas
               <input type="number" id="book-total-pages" min="1" max="5000" value="250" required>
             </label>
             <label>
@@ -83,15 +105,15 @@
           </div>
           <label>
             Cor da lombada
-            <input type="color" id="book-color" value="#2563eb">
+            <input type="color" id="book-color" value="#7a2e2e">
           </label>
-          <button type="submit" class="btn btn-primary">Salvar livro</button>
+          <button type="submit" class="btn btn-primary">Salvar no catálogo</button>
         </form>
       </div>
 
-      <div class="card">
+      <div class="plate">
         <div class="section-head">
-          <h2>Caderno de citacoes e notas</h2>
+          <h2>Caderno de citações e notas</h2>
         </div>
         <form id="form-note" class="stack-form">
           <label>
@@ -99,23 +121,14 @@
             <select id="note-book-select"></select>
           </label>
           <label>
-            Citacao ou anotacao
+            Citação ou anotação
             <textarea id="note-text" rows="3" maxlength="500" required placeholder="Registre uma passagem marcante..."></textarea>
           </label>
           <button type="submit" class="btn btn-primary">Adicionar nota</button>
         </form>
-        <input type="search" id="note-search" class="search-input" placeholder="Buscar nas notas...">
+        <input type="search" id="note-search" class="search-input" placeholder="Buscar nas citações e notas...">
         <ul id="notes-list" class="notes-list"></ul>
       </div>
-    </section>
-
-    <section class="card">
-      <div class="tabs" role="tablist">
-        <button type="button" class="tab active" data-tab="lendo" role="tab" aria-selected="true">Lendo</button>
-        <button type="button" class="tab" data-tab="quero" role="tab" aria-selected="false">Quero Ler</button>
-        <button type="button" class="tab" data-tab="lido" role="tab" aria-selected="false">Lidos</button>
-      </div>
-      <div id="books-list" class="books-grid"></div>
     </section>
   </main>
 

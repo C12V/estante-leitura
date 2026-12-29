@@ -25,7 +25,7 @@
     const days = Math.max(1, Math.round((now - start) / 86400000));
     const avg = book.currentPage / days;
     const remaining = Math.max(0, book.totalPages - book.currentPage);
-    if (remaining === 0) return { pct: 100, avg: avg, eta: "Concluido" };
+    if (remaining === 0) return { pct: 100, avg: avg, eta: "Concluído" };
     if (avg <= 0) return { pct: 0, avg: 0, eta: "Sem ritmo ainda" };
     const etaDays = Math.ceil(remaining / avg);
     const etaDate = new Date();
@@ -33,7 +33,7 @@
     return {
       pct: Math.round((book.currentPage / book.totalPages) * 100),
       avg: avg,
-      eta: "Previsao: " + etaDate.toLocaleDateString("pt-BR") + " (" + etaDays + " dia(s))"
+      eta: "Previsão: " + etaDate.toLocaleDateString("pt-BR") + " (" + etaDays + " dia(s))"
     };
   }
 
@@ -42,7 +42,7 @@
     const goal = Math.max(1, state.annualGoal);
     const pct = Math.min(100, Math.round((finished / goal) * 100));
     document.getElementById("annual-goal-input").value = String(goal);
-    document.getElementById("goal-summary").textContent = finished + " de " + goal + " livros concluidos (" + pct + "%)";
+    document.getElementById("goal-summary").textContent = finished + " de " + goal + " livros concluídos (" + pct + "%)";
     document.getElementById("goal-bar").style.width = pct + "%";
   }
 
@@ -81,8 +81,8 @@
 
       const stats = document.createElement("div");
       stats.className = "book-stats";
-      stats.textContent = book.currentPage + "/" + book.totalPages + " pag. (" + pace.pct + "%) · " +
-        pace.avg.toFixed(1) + " pag/dia · " + pace.eta;
+      stats.textContent = book.currentPage + "/" + book.totalPages + " págs. (" + pace.pct + "%) · " +
+        pace.avg.toFixed(1) + " pág/dia · " + pace.eta;
 
       const actions = document.createElement("div");
       actions.className = "book-actions";
@@ -92,7 +92,7 @@
       pageInput.min = "0";
       pageInput.max = String(book.totalPages);
       pageInput.value = String(book.currentPage);
-      pageInput.setAttribute("aria-label", "Pagina atual");
+      pageInput.setAttribute("aria-label", "Página atual");
 
       const updateBtn = document.createElement("button");
       updateBtn.type = "button";
@@ -232,7 +232,7 @@
       activeTab = status;
       e.target.reset();
       document.getElementById("book-total-pages").value = "250";
-      document.getElementById("book-color").value = "#2563eb";
+      document.getElementById("book-color").value = "#7a2e2e";
       persistAndRender();
       showToast("Livro adicionado.");
     });
@@ -302,7 +302,7 @@
           persistAndRender();
           showToast("Backup importado.");
         } catch (err) {
-          showToast(err.message || "JSON invalido.");
+          showToast(err.message || "JSON inválido.");
         }
         e.target.value = "";
       };

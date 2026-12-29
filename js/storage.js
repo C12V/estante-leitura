@@ -8,13 +8,21 @@
   function isoDaysAgo(days) {
     const d = new Date();
     d.setDate(d.getDate() - days);
-    return d.toISOString().slice(0, 10);
+    return d.getFullYear() + "-" +
+      String(d.getMonth() + 1).padStart(2, "0") + "-" +
+      String(d.getDate()).padStart(2, "0");
   }
 
   function defaultState() {
     const readingLog = {};
-    [1, 2, 4, 5, 7, 8, 12, 15, 20, 21, 22, 30, 35].forEach(function (d, i) {
-      readingLog[isoDaysAgo(d)] = (i % 3) + 1;
+    const sampleOffsets = [
+      1, 2, 3, 5, 6, 8, 9, 12, 14, 15, 19, 20, 22, 26, 28, 30, 35, 39, 42,
+      47, 51, 56, 61, 64, 70, 74, 81, 88, 94, 101, 108, 115, 123, 130, 142,
+      150, 161, 174, 185, 198, 205, 214, 228, 240, 255, 267, 281, 294, 308,
+      319, 331, 344, 352
+    ];
+    sampleOffsets.forEach(function (d, i) {
+      readingLog[isoDaysAgo(d)] = (i % 4) + 1;
     });
 
     return {
@@ -22,12 +30,12 @@
       books: [
         {
           id: "bk-1",
-          title: "Grande Sertao: Veredas",
-          author: "Guimaraes Rosa",
+          title: "Grande Sertão: Veredas",
+          author: "Guimarães Rosa",
           totalPages: 608,
           currentPage: 240,
           status: "lendo",
-          color: "#0f766e",
+          color: "#2e5945",
           startedAt: isoDaysAgo(16)
         },
         {
@@ -37,27 +45,44 @@
           totalPages: 96,
           currentPage: 96,
           status: "lido",
-          color: "#b45309",
+          color: "#8f4f24",
           startedAt: isoDaysAgo(40)
         },
         {
           id: "bk-3",
-          title: "O Cortico",
-          author: "Aluisio Azevedo",
+          title: "O Cortiço",
+          author: "Aluísio Azevedo",
           totalPages: 304,
           currentPage: 0,
           status: "quero",
-          color: "#1d4ed8",
+          color: "#7a2e2e",
           startedAt: isoDaysAgo(0)
+        },
+        {
+          id: "bk-4",
+          title: "Dom Casmurro",
+          author: "Machado de Assis",
+          totalPages: 256,
+          currentPage: 256,
+          status: "lido",
+          color: "#334155",
+          startedAt: isoDaysAgo(75)
         }
       ],
       notes: [
         {
           id: "nt-1",
           bookId: "bk-1",
-          bookTitle: "Grande Sertao: Veredas",
-          text: "Viver e muito perigoso.",
+          bookTitle: "Grande Sertão: Veredas",
+          text: "Viver é muito perigoso.",
           createdAt: isoDaysAgo(4)
+        },
+        {
+          id: "nt-2",
+          bookId: "bk-2",
+          bookTitle: "A Hora da Estrela",
+          text: "Tudo no mundo começou com um sim.",
+          createdAt: isoDaysAgo(21)
         }
       ],
       readingLog: readingLog
@@ -70,7 +95,7 @@
 
   function validateState(parsed) {
     if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.books)) {
-      throw new Error("Estrutura JSON invalida.");
+      throw new Error("Estrutura JSON inválida.");
     }
     const books = parsed.books.map(function (b) {
       if (!b || typeof b !== "object") return null;
@@ -78,7 +103,7 @@
       if (!title) return null;
       const total = Math.max(1, Math.min(5000, Math.floor(Number(b.totalPages) || 100)));
       const current = Math.max(0, Math.min(total, Math.floor(Number(b.currentPage) || 0)));
-      const color = /^#[0-9a-fA-F]{6}$/.test(b.color || "") ? b.color : "#2563eb";
+      const color = /^#[0-9a-fA-F]{6}$/.test(b.color || "") ? b.color : "#7a2e2e";
       return {
         id: cleanStr(b.id, 60) || "bk-" + Math.random().toString(36).slice(2, 8),
         title: title,
